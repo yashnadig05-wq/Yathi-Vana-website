@@ -144,6 +144,35 @@ html.is-loading body {
   overflow: hidden;
 }
 
+/* Slow ground mist drifting over the film chapters (two layers, different speeds). */
+.mist {
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.mist::before,
+.mist::after {
+  content: '';
+  position: absolute;
+  inset: -20% -40%;
+  opacity: 0.16;
+  background:
+    radial-gradient(38% 18% at 30% 72%, rgba(243, 239, 228, 0.9), transparent 70%),
+    radial-gradient(30% 14% at 72% 64%, rgba(243, 239, 228, 0.7), transparent 70%);
+  filter: blur(18px);
+  animation: mist-drift 46s ease-in-out infinite alternate;
+}
+.mist::after {
+  opacity: 0.1;
+  animation-duration: 71s;
+  animation-direction: alternate-reverse;
+  transform: translateY(-12%);
+}
+@keyframes mist-drift {
+  from { translate: -8% 0; }
+  to { translate: 8% -2%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
