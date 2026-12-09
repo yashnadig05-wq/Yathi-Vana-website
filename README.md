@@ -44,6 +44,17 @@ The form is designed but **not yet connected**; its button reads "Enquiries open
 
 ---
 
+## Publishing on Netlify (free)
+
+Build settings are already stored in `netlify.toml`, so Netlify fills them in automatically.
+
+1. Go to app.netlify.com and sign up with **GitHub**.
+2. **Add new project** → **Import an existing project** → **GitHub** → choose this repository.
+3. Check that the branch is the one holding the site, the build command is `npm run build` and the publish directory is `dist`, then **Deploy**.
+4. Every push to that branch redeploys the site automatically.
+
+The caching rules in `public/_headers` work on Netlify too.
+
 ## Publishing on Cloudflare Pages (free)
 
 1. Sign in at dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
